@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%; /* #0A0A0A */
+    --foreground: 0 0% 98%; /* #F9FAFB */
+
+    --card: 215 28% 9%; /* #111827 */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 215 28% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 48 100% 50%; /* #FFD700 */
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 215 25% 12%; /* #1F2937 */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 215 25% 12%;
+    --muted-foreground: 0 0% 64%;
+
+    --accent: 215 25% 12%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 71% 45%; /* #22C55E */
+
+    --border: 215 25% 16%;
+    --input: 215 25% 16%;
+    --ring: 48 100% 50%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Light theme */
+  .light {
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 0 0% 8%; /* #141414 - Darker text */
+
+    --card: 210 40% 96%; /* #E8F1FF - Subtle blue tint */
+    --card-foreground: 0 0% 8%;
+
+    --popover: 210 40% 96%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 48 100% 45%; /* #FFD000 - Slightly darker gold */
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 210 16% 82%; /* #D0D8E8 - Blue-tinted grey for better depth */
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 210 10% 70%; /* #B3BCC9 - More distinct muted color */
+    --muted-foreground: 0 0% 35%; /* #595959 - Darker for better readability */
+
+    --accent: 210 50% 60%; /* #3B82F6 - Nice blue accent */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 35%; /* #15A34A - Darker green for light mode */
+
+    --border: 210 16% 88%; /* #E8EDFB - Light border with blue tint */
+    --input: 210 40% 96%; /* #E8F1FF - Same as card for consistency */
+    --ring: 48 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--secondary));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--border));
+}
+
+/* Glow Effect */
+.glow-border {
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+}
+
+.glow-border:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  border: 1px solid rgba(255, 215, 0, 0.8);
+}
+
+/* Glassmorphism - Dark mode */
+.dark .glass {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glassmorphism - Light mode */
+.light .glass {
+  background: rgba(232, 241, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    #111827 0%,
+    #1F2937 50%,
+    #111827 100%
+  );
+  background-size: 1000px 100%;
+}
